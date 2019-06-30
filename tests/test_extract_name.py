@@ -22,5 +22,7 @@ def test_no_google() -> None:
             "12/31 -- Sage balloon drop -- off 555.010.0001 - paid, check deposited",
             1, 1
         )
+    else:
+        extract_names.cache.save_cache()
     assert actual == expected
 
