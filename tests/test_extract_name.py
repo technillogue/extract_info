@@ -1,5 +1,4 @@
 import extract_names
-import pdb
 
 
 def test_contains_nonlatin() -> None:
@@ -22,7 +21,7 @@ def test_no_google() -> None:
     )
     expected = ["Sage"]
     if actual != expected:
-        pdb.set_trace()
+        breakpoint()
         extract_names.extract_names(
             "12/31 -- Sage balloon drop -- off 555.010.0001 - paid, check deposited",
             1,
