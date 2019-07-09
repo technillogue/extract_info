@@ -23,8 +23,8 @@ def test_fuzzy_intersect() -> None:
     cases: Sequence[Sequence[List[str]]] = [
         (["Bob", "Blake"], ["Blake"], ["Blake"]),
         (["Deadham", "Bob"], ["Bob Blake"], ["Bob Blake"]),
-        ([], ["Bob"], ["Bob"]),
-        (["Bob"], [], ["Bob"]),
+        ([], ["Bob"], ["Bob"]), #type: ignore
+        (["Bob"], [], ["Bob"]), #type: ignore
         (
             ["Pat Drew", "Jamie Drew"],
             ["Pat", "Kochi", "TO", "Pierre", "Kochi", "Rowan"],
@@ -40,6 +40,7 @@ LINE = "12/31 -- Sage balloon drop -- off 617.555.5555 - paid, check deposited"
 
 @pytest.mark.usefixtures("save_cache")
 def test_no_google() -> None:
+    # LINE happens to never have any results from Google
     actual = extract_names.extract_names(LINE, 1, 1)
     expected = ["Sage"]
     if actual != expected:
